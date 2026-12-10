@@ -1,0 +1,6 @@
+{
+  "name": "مُختبر الأقاليم - BiomeVerse",
+  "description": "مختبر تفاعلي بتصميم ألعاب البكسل (Pixel RPG) لاستكشاف الأقاليم المعتدلة الدفيئة والباردة لطلاب الصف الثاني المتوسط في الدراسات الاجتماعية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

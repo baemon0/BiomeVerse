@@ -1,0 +1,287 @@
+@import "@phosphor-icons/web/duotone";
+@import "@phosphor-icons/web/light";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Marhey';
+    --font-editorial: 'Alexandria';
+  }
+
+  html,
+  body,
+  #root {
+    background: transparent !important;
+  }
+
+  body {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    line-height: 1.65;
+    color: #3B0764;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-editorial);
+    line-height: 1.65;
+  }
+
+  p,
+  li,
+  label,
+  input,
+  textarea {
+    font-family: var(--font-editorial);
+    line-height: 1.65;
+  }
+
+  button,
+  a {
+    font-family: var(--font-editorial);
+  }
+}
+
+.app-shell-transparent {
+  background: transparent !important;
+}
+
+.brand-title {
+  font-family: 'Marhey', sans-serif !important;
+  font-weight: 700;
+  line-height: 1.35;
+  background: linear-gradient(135deg, #3B0764 0%, #7E22CE 52%, #A855F7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 14px rgba(147, 51, 234, 0.24));
+}
+
+*:not(.brand-title):not(.ph-duotone):not(.ph-light):not([class*="ph-"]) {
+  font-family: 'Alexandria', sans-serif !important;
+}
+
+.font-arabic {
+  font-family: 'Alexandria', sans-serif !important;
+}
+
+.font-pixel,
+.font-metric {
+  font-family: 'Alexandria', sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Frosted Borderless Glass Bento Cards & Spring Physics
+   ============================================================================ */
+@keyframes bentoFadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes biomeUnlockReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-bento-enter {
+  animation: bentoFadeSlideUp 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-biome-reveal {
+  animation: biomeUnlockReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bv-panel,
+.glass-card,
+.pixel-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 30px;
+  box-shadow:
+    0 20px 45px rgba(124, 58, 237, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 24px 50px rgba(124, 58, 237, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Warm Temperate Bento Accent (الأقاليم المعتدلة الدفيئة 30°-45°) */
+.bv-warm-pill,
+.glass-card-warm,
+.pixel-card-gold {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 30px;
+  color: #3B0764;
+  box-shadow:
+    0 20px 45px rgba(124, 58, 237, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Cold Temperate Bento Accent (الأقاليم المعتدلة الباردة 45°-60°) */
+.bv-cold-pill,
+.glass-card-cold,
+.pixel-card-cyan {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 30px;
+  color: #3B0764;
+  box-shadow:
+    0 20px 45px rgba(124, 58, 237, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tactile Trait Chips & Interactive Buttons */
+.bv-chip {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+  color: #581C87;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.06);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bv-chip:hover {
+  background: rgba(255, 255, 255, 0.86);
+  color: #3B0764;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(124, 58, 237, 0.14);
+}
+
+.bv-chip:active {
+  transform: scale(0.96);
+}
+
+/* Selected / Active Buttons & Chips with Soft Mauve Glow */
+.bv-chip-active-warm,
+.bv-chip-active-cold,
+.pixel-btn-active-warm,
+.pixel-btn-active-cold {
+  background: linear-gradient(135deg, #C084FC 0%, #9333EA 100%);
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  box-shadow:
+    0 12px 26px rgba(147, 51, 234, 0.28),
+    0 0 0 3px rgba(192, 132, 252, 0.2);
+  transform: translateY(-2px);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bv-chip-active-warm:hover,
+.bv-chip-active-cold:hover,
+.pixel-btn-active-warm:hover,
+.pixel-btn-active-cold:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 32px rgba(147, 51, 234, 0.34),
+    0 0 0 3px rgba(192, 132, 252, 0.28);
+}
+
+.bv-chip-active-warm:active,
+.bv-chip-active-cold:active,
+.pixel-btn-active-warm:active,
+.pixel-btn-active-cold:active {
+  transform: scale(0.96);
+}
+
+.glass-inset,
+.pixel-inset {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.05);
+}
+
+.modern-btn,
+.pixel-btn {
+  border-radius: 9999px;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.75);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modern-btn:hover,
+.pixel-btn:hover {
+  transform: translateY(-3px);
+}
+
+.modern-btn:active,
+.pixel-btn:active {
+  transform: scale(0.96);
+}
+
+/* Floating Dynamic Island Navigation Pill Spring Transition */
+.dynamic-island-tab {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dynamic-island-tab:hover {
+  transform: translateY(-3px);
+}
+
+.dynamic-island-tab:active {
+  transform: scale(0.96);
+}
+
+/* Custom Pastel Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EBFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8B4E2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C084FC;
+}

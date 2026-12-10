@@ -413,7 +413,7 @@ export default function App() {
         </header>
 
       {/* 3. Main Spatial Bento Workspace */}
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 pb-8 flex-1 space-y-8 app-shell-transparent">
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 pb-[120px] flex-1 space-y-8 app-shell-transparent">
         {activeTab === 'explorer' && (
           <div key="explorer" className="animate-bento-enter">
             <FloatingIslandExplorer

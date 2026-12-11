@@ -216,6 +216,42 @@ class ModernSoundEngine {
       osc.stop(startTime + 0.1);
     });
   }
+
+  public playPrinterPop() {
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    // Subtle retro mechanical printer whir ticks followed by a bright Polaroid pop chime
+    const tickTimes = [0, 0.045, 0.09, 0.135];
+    tickTimes.forEach((offset, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      const t = ctx.currentTime + offset;
+      osc.frequency.setValueAtTime(240 + idx * 55, t);
+      gain.gain.setValueAtTime(0.025, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.035);
+    });
+
+    const popNotes = [587.33, 880, 1174.66];
+    popNotes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      const t = ctx.currentTime + 0.17 + idx * 0.045;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.065, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.15);
+    });
+  }
 }
 
 export const soundFX = new ModernSoundEngine();

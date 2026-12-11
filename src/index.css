@@ -112,6 +112,338 @@
   animation: biomeUnlockReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes walkPatrolTrack {
+  0% {
+    transform: translate3d(calc(-1 * var(--walk-span, 220px)), 0, 0);
+  }
+  46% {
+    transform: translate3d(var(--walk-span, 220px), 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--walk-span, 220px), 0, 0);
+  }
+  96% {
+    transform: translate3d(calc(-1 * var(--walk-span, 220px)), 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-1 * var(--walk-span, 220px)), 0, 0);
+  }
+}
+
+@keyframes walkPatrolTurnLean {
+  0%,
+  45% {
+    transform: rotate(3.5deg) scaleX(1);
+  }
+  50%,
+  95% {
+    transform: rotate(-3.5deg) scaleX(-1);
+  }
+  100% {
+    transform: rotate(3.5deg) scaleX(1);
+  }
+}
+
+/* True Bipedal Stride: Opposite Leg Swings (-28deg to +28deg) */
+@keyframes rigLegSwingA {
+  0%,
+  100% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(28deg);
+  }
+}
+
+@keyframes rigLegSwingB {
+  0%,
+  100% {
+    transform: rotate(28deg);
+  }
+  50% {
+    transform: rotate(-28deg);
+  }
+}
+
+/* Natural Arm Counter-Motion (-22deg to +22deg) */
+@keyframes rigArmSwingA {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes rigArmSwingB {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+/* Double-Step Vertical Torso/Hip Bounce synced to Stride */
+@keyframes rigHipBounce {
+  0%,
+  50%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  25%,
+  75% {
+    transform: translate3d(0, -6.5px, 0);
+  }
+}
+
+/* Subtle Head Nod during Walk */
+@keyframes rigHeadNod {
+  0%,
+  50%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  25%,
+  75% {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* Expressive Eye Blink */
+@keyframes rigEyeBlink {
+  0%,
+  43%,
+  47%,
+  91%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  45%,
+  93% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Synced Oval Ground Shadow */
+@keyframes walkStepShadow {
+  0%,
+  50%,
+  100% {
+    transform: scale(1.06);
+    opacity: 0.5;
+  }
+  25%,
+  75% {
+    transform: scale(0.84);
+    opacity: 0.26;
+  }
+}
+
+/* Cheerful Arm Wave When Clicked to Print */
+@keyframes rigArmCheerWave {
+  0%,
+  100% {
+    transform: rotate(-122deg);
+  }
+  25% {
+    transform: rotate(-145deg);
+  }
+  50% {
+    transform: rotate(-112deg);
+  }
+  75% {
+    transform: rotate(-142deg);
+  }
+}
+
+/* Happy Spring Hop on Print */
+@keyframes robotSpringJump {
+  0% {
+    transform: translate3d(0, 0px, 0) scale(1, 1);
+  }
+  18% {
+    transform: translate3d(0, 5px, 0) scale(1.06, 0.93);
+  }
+  48% {
+    transform: translate3d(0, -18px, 0) scale(1.05);
+  }
+  74% {
+    transform: translate3d(0, -4px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) scale(1, 1);
+  }
+}
+
+@keyframes robotShadowHop {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  18% {
+    transform: scale(1.12);
+    opacity: 0.58;
+  }
+  48% {
+    transform: scale(0.65);
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+}
+
+@keyframes rigEmeraldPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes robotIdleStand {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+@keyframes printSlideOut {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px) scaleY(0.16) scaleX(0.84) rotate(-3deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(5px) scaleY(1.04) scaleX(1.02) rotate(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scaleY(1) scaleX(1) rotate(0deg);
+  }
+}
+
+.robot-walk-stage {
+  --walk-span: min(220px, 28vw);
+}
+
+.robot-walk-patrol {
+  animation: walkPatrolTrack 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-walk-turn-lean {
+  animation: walkPatrolTurnLean 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-hip-bounce {
+  animation: rigHipBounce 0.72s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-leg-left {
+  animation: rigLegSwingA 0.72s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-leg-right {
+  animation: rigLegSwingB 0.72s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-arm-left {
+  animation: rigArmSwingA 0.72s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-arm-right {
+  animation: rigArmSwingB 0.72s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-head-nod {
+  animation: rigHeadNod 0.72s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rigEyeBlink 4.2s ease-in-out infinite;
+}
+
+.rig-arm-cheer-wave {
+  animation: rigArmCheerWave 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rig-emerald-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rigEmeraldPulse 1s ease-in-out infinite;
+}
+
+.robot-walk-shadow {
+  animation: walkStepShadow 0.72s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.robot-spring-jump {
+  animation: robotSpringJump 740ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform;
+}
+
+.robot-shadow-hop {
+  animation: robotShadowHop 740ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.robot-idle-stand {
+  animation: robotIdleStand 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-print-slide-out {
+  transform-origin: top center;
+  animation: printSlideOut 580ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bento-enter,
+  .animate-biome-reveal,
+  .robot-walk-patrol,
+  .robot-walk-turn-lean,
+  .rig-hip-bounce,
+  .rig-leg-left,
+  .rig-leg-right,
+  .rig-arm-left,
+  .rig-arm-right,
+  .rig-head-nod,
+  .rig-eye-blink,
+  .rig-arm-cheer-wave,
+  .rig-emerald-glow,
+  .robot-walk-shadow,
+  .robot-spring-jump,
+  .robot-shadow-hop,
+  .robot-idle-stand,
+  .animate-print-slide-out {
+    animation: none !important;
+  }
+}
+
 .bv-panel,
 .glass-card,
 .pixel-card {

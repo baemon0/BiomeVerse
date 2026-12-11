@@ -14,6 +14,7 @@ import { BiomeComparison } from './components/BiomeComparison';
 import { PackingChallenge } from './components/PackingChallenge';
 import { ExplorerProfile, getExplorerRank } from './components/ExplorerProfile';
 import { MauveWaveBackground } from './components/MauveWaveBackground';
+import { WelcomeIntroScreen } from './components/WelcomeIntroScreen';
 import { soundFX } from './utils/sound';
 
 type NavTab = 'explorer' | 'weather' | 'compare' | 'backpack' | 'profile';
@@ -89,6 +90,7 @@ export default function App() {
   const [season, setSeason] = useState<Season>('summer');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [showBadgesModal, setShowBadgesModal] = useState<boolean>(false);
+  const [showIntro, setShowIntro] = useState<boolean>(true);
 
   // Load Persistent Explorer Progress (unlockedBiomes starts strictly as [])
   const [initialState] = useState<SavedProgress>(() => loadSavedProgress());
@@ -382,6 +384,19 @@ export default function App() {
               >
                 <i className="ph-duotone ph-medal text-base text-[#F5D0FE]" />
                 <span>الأوسمة</span>
+              </button>
+
+              {/* Replay Lesson Intro Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playClick();
+                  setShowIntro(true);
+                }}
+                className="bv-chip px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#581C87] flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <i className="ph-duotone ph-robot text-base text-[#9333EA]" />
+                <span>شرح الدرس</span>
               </button>
 
               {/* Sound Toggle */}
@@ -683,6 +698,16 @@ export default function App() {
           </button>
         </div>
       </nav>
+
+      {/* Isolated Full-Screen Welcome Intro Overlay (position: fixed; inset: 0; z-index: 9999) */}
+      {showIntro && (
+        <WelcomeIntroScreen
+          onComplete={() => {
+            setShowIntro(false);
+            setActiveTab('explorer');
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -15,9 +15,10 @@ import { PackingChallenge } from './components/PackingChallenge';
 import { ExplorerProfile, getExplorerRank } from './components/ExplorerProfile';
 import { MauveWaveBackground } from './components/MauveWaveBackground';
 import { WelcomeIntroScreen } from './components/WelcomeIntroScreen';
+import { LatitudeTerrainScanner } from './components/LatitudeTerrainScanner';
 import { soundFX } from './utils/sound';
 
-type NavTab = 'explorer' | 'weather' | 'compare' | 'backpack' | 'profile';
+type NavTab = 'explorer' | 'scanner' | 'weather' | 'compare' | 'backpack' | 'profile';
 
 const STORAGE_KEY = 'biomeVerseData_v3';
 
@@ -399,6 +400,24 @@ export default function App() {
                 <span>شرح الدرس</span>
               </button>
 
+              {/* Quick Mode Toggle: Latitude & Terrain Scanner */}
+              <button
+                type="button"
+                onClick={() => handleTabChange('scanner')}
+                className={`modern-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'scanner'
+                    ? 'bg-gradient-to-r from-[#10B981] to-[#059669] text-white shadow-[0_12px_26px_rgba(16,185,129,0.32)]'
+                    : 'bg-white/65 backdrop-blur-md text-[#065F46] hover:bg-white/85 shadow-[0_10px_24px_rgba(16,185,129,0.12)]'
+                }`}
+              >
+                <i
+                  className={`ph-duotone ph-globe-stand text-base ${
+                    activeTab === 'scanner' ? 'text-white' : 'text-[#10B981]'
+                  }`}
+                />
+                <span>ماسح دوائر العرض</span>
+              </button>
+
               {/* Sound Toggle */}
               <button
                 type="button"
@@ -438,6 +457,14 @@ export default function App() {
               onSelectBiome={handleBiomeSelect}
               craftedBiomes={craftedBiomes}
               onUnlockBiomeCard={handleUnlockBiomeCard}
+            />
+          </div>
+        )}
+
+        {activeTab === 'scanner' && (
+          <div key="scanner" className="animate-bento-enter">
+            <LatitudeTerrainScanner
+              onExploreBiome={(key) => awardDiscoveryXp(key, 30)}
             />
           </div>
         )}
@@ -624,14 +651,14 @@ export default function App() {
       <nav
         aria-label="التنقل الرئيسي"
         dir="ltr"
-        className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] rounded-full bg-white/70 backdrop-blur-2xl border-t border-white/90 p-1.5 shadow-[0_20px_45px_rgba(124,58,237,0.14)]"
+        className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] overflow-x-auto rounded-full bg-white/70 backdrop-blur-2xl border-t border-white/90 p-1.5 shadow-[0_20px_45px_rgba(124,58,237,0.14)]"
       >
         <div className="flex items-center gap-1 sm:gap-1.5">
           {/* Tab 1: المستكشف */}
           <button
             type="button"
             onClick={() => handleTabChange('explorer')}
-            className={`dynamic-island-tab px-3.5 sm:px-5 py-2 rounded-full flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`dynamic-island-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'explorer'
                 ? 'bg-gradient-to-r from-[#C084FC] to-[#9333EA] text-white shadow-[0_10px_24px_rgba(147,51,234,0.32)]'
                 : 'text-[#6B21A8] hover:text-[#3B0764] hover:bg-white/60'
@@ -641,11 +668,25 @@ export default function App() {
             <span className="text-xs sm:text-sm font-semibold">المستكشف</span>
           </button>
 
-          {/* Tab 2: محاكي الطقس */}
+          {/* Tab 2: ماسح التضاريس */}
+          <button
+            type="button"
+            onClick={() => handleTabChange('scanner')}
+            className={`dynamic-island-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+              activeTab === 'scanner'
+                ? 'bg-gradient-to-r from-[#10B981] to-[#059669] text-white shadow-[0_10px_24px_rgba(16,185,129,0.34)]'
+                : 'text-[#065F46] hover:text-[#047857] hover:bg-white/60'
+            }`}
+          >
+            <i className="ph-duotone ph-globe-stand text-base shrink-0" />
+            <span className="text-xs sm:text-sm font-semibold">ماسح التضاريس</span>
+          </button>
+
+          {/* Tab 3: محاكي الطقس */}
           <button
             type="button"
             onClick={() => handleTabChange('weather')}
-            className={`dynamic-island-tab px-3.5 sm:px-5 py-2 rounded-full flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`dynamic-island-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'weather'
                 ? 'bg-gradient-to-r from-[#C084FC] to-[#9333EA] text-white shadow-[0_10px_24px_rgba(147,51,234,0.32)]'
                 : 'text-[#6B21A8] hover:text-[#3B0764] hover:bg-white/60'
@@ -655,11 +696,11 @@ export default function App() {
             <span className="text-xs sm:text-sm font-semibold">محاكي الطقس</span>
           </button>
 
-          {/* Tab 3: المقارنة */}
+          {/* Tab 4: المقارنة */}
           <button
             type="button"
             onClick={() => handleTabChange('compare')}
-            className={`dynamic-island-tab px-3.5 sm:px-5 py-2 rounded-full flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`dynamic-island-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'compare'
                 ? 'bg-gradient-to-r from-[#C084FC] to-[#9333EA] text-white shadow-[0_10px_24px_rgba(147,51,234,0.32)]'
                 : 'text-[#6B21A8] hover:text-[#3B0764] hover:bg-white/60'
@@ -669,11 +710,11 @@ export default function App() {
             <span className="text-xs sm:text-sm font-semibold">المقارنة</span>
           </button>
 
-          {/* Tab 4: تحدي الحقيبة */}
+          {/* Tab 5: تحدي الحقيبة */}
           <button
             type="button"
             onClick={() => handleTabChange('backpack')}
-            className={`dynamic-island-tab px-3.5 sm:px-5 py-2 rounded-full flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`dynamic-island-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'backpack'
                 ? 'bg-gradient-to-r from-[#C084FC] to-[#9333EA] text-white shadow-[0_10px_24px_rgba(147,51,234,0.32)]'
                 : 'text-[#6B21A8] hover:text-[#3B0764] hover:bg-white/60'
@@ -683,11 +724,11 @@ export default function App() {
             <span className="text-xs sm:text-sm font-semibold">تحدي الحقيبة</span>
           </button>
 
-          {/* Tab 5: الملف الشخصي */}
+          {/* Tab 6: الملف الشخصي */}
           <button
             type="button"
             onClick={() => handleTabChange('profile')}
-            className={`dynamic-island-tab px-3.5 sm:px-5 py-2 rounded-full flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`dynamic-island-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'profile'
                 ? 'bg-gradient-to-r from-[#C084FC] to-[#9333EA] text-white shadow-[0_10px_24px_rgba(147,51,234,0.32)]'
                 : 'text-[#6B21A8] hover:text-[#3B0764] hover:bg-white/60'
